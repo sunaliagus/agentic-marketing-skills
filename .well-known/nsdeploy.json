@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "agentic_marketing_skills",
+      "front_man": "marketing_skills_assistant",
+      "aliases": [
+        "agentic_marketing_skills",
+        "marketing_skills_assistant"
+      ],
+      "url": "agentic_marketing_skills"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

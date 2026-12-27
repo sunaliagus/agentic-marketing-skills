@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic Marketing Skills — 40 skills your agent can find and use</title>
+<meta name="description" content="An open agentic website: a directory of 40 production-ready marketing Agent Skills by Sunali Agus Eko Purnomo that people can browse and AI agents can search, recommend and install.">
+<link rel="agent-manifest" href="agent-manifest.json">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">Open Agentic Web · agent-usable directory</p>
+  <h1>Agentic Marketing Skills</h1>
+  <p class="lede">40 production-ready marketing Agent Skills — SEO, ads, content, commerce and AI evaluation — as a website people can browse <em>and</em> AI agents can search, recommend and act on.</p>
+  <p class="install">Install all 40: <code>npx skills add sunaliagus/marketing-agent-skills</code></p>
+  <p class="byline">By <a href="https://sunaliagus.github.io/">Sunali Agus Eko Purnomo</a> · MIT open source · <a href="https://github.com/sunaliagus/marketing-agent-skills">source repo</a></p>
+</header>
+
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask the directory</h2>
+  <p>Tell the assistant your goal — it routes to a specialist agent, searches the real 40 skills, and recommends only skills that exist, with install commands.</p>
+  <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below (Mozilla Otari by default, bring your own key).</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the directory directly below.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+
+<main>
+  <h2>Browse all 40 skills</h2>
+  <div class="controls">
+    <label>Search <input id="search" type="search" placeholder="etsy, email, seo, rubric…" autocomplete="off"></label>
+    <span id="result-count" role="status"></span>
+  </div>
+  <div id="category-bar" class="category-bar" role="group" aria-label="Filter by category"></div>
+  <div id="skill-grid" class="grid"></div>
+</main>
+
+<footer>
+  <p>Agentic Marketing Skills by Sunali Agus Eko Purnomo · MIT License ·
+  <a href="https://github.com/sunaliagus/marketing-agent-skills">github.com/sunaliagus/marketing-agent-skills</a> ·
+  Other agent websites can call this network: <code>agentic_marketing_skills</code> (see <a href="agent-manifest.json">agent-manifest.json</a>).</p>
+</footer>
+</body>
+</html>

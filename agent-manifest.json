@@ -1,0 +1,79 @@
+{
+  "brand": "Agentic Marketing Skills Assistant",
+  "networks": [
+    {
+      "name": "agentic_marketing_skills",
+      "front_man": "marketing_skills_assistant",
+      "hocon": "./agentic_marketing_skills.network.json",
+      "description": "Find the right marketing skill for a goal among 40 production-ready Agent Skills, with inputs and install commands.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Which skills help me sell a digital product on Etsy, and how do I install just those?",
+        "I need SEO help for a new blog. Which skills should I use, in what order?",
+        "Show me the commerce skills on the page.",
+        "What does the rubric-design skill need as inputs?",
+        "Can you run my Meta ads campaign and spend my budget for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Other agent sites may call this network and use its shared public reads."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "agentic_marketing_skills",
+    "front_man": "marketing_skills_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#6d28d9"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "agentic_marketing_skills",
+        "front_man": "marketing_skills_assistant",
+        "aliases": [
+          "agentic_marketing_skills",
+          "marketing_skills_assistant"
+        ],
+        "url": "agentic_marketing_skills"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_directory_state",
+      "search_skills",
+      "get_skill",
+      "set_directory_filter"
+    ]
+  }
+}
